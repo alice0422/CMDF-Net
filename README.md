@@ -44,7 +44,7 @@
 ## 环境安装
 
 ```bash
-git clone https://github.com/<你的用户名>/CMDF-Net.git
+git clone https://github.com/alice0422/CMDF-Net.git
 cd CMDF-Net
 pip install -r requirements.txt
 ```

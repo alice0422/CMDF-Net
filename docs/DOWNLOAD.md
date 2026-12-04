@@ -196,7 +196,7 @@ MIHAB 通常来自原论文作者，**默认不要把原始数据公开挂成永
 - [ ] 已打包 `cmdf_final_only.zip` 并上传 Release 或网盘  
 - [ ] （可选）完整 `cmdf_checkpoints_full.zip` 已上传网盘  
 - [ ] 本文档「待填」链接已替换为真实 URL  
-- [ ] README 中 `git clone` 用户名已改成你的 GitHub 账号  
+- [ ] README 中仓库地址为 `https://github.com/alice0422/CMDF-Net`（已按账号填写）  
 - [ ] 用一台干净环境：只下代码 + 权重，能跑通 `test.py`
 
 ---
