@@ -1,0 +1,28 @@
+{
+  "sample_id": "idx18_video_2_frame15",
+  "source_video": "./MIHAB数据集/datasets_all/Indoor/Breaching/Restricted_Area/video_2",
+  "class_names": [
+    "Running",
+    "Fighting",
+    "Biking",
+    "Object_Carrying",
+    "Object_Unattended",
+    "Normal"
+  ],
+  "probs": [
+    0.9801191091537476,
+    0.0008335326565429568,
+    0.0001761777966748923,
+    0.0004909029230475426,
+    0.00985870324075222,
+    0.00852152332663536
+  ],
+  "predicted": "Running",
+  "ground_truth": "Running",
+  "key_frame_idx": 15,
+  "visible_luminance": 0.053305089473724365,
+  "thermal_std_contrast": 0.10689211636781693,
+  "attention_layer": "cmfi.csa_v2t (IR→Vis)",
+  "colormap": "jet",
+  "alpha": 0.5
+}

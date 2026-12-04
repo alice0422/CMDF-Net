@@ -1,0 +1,62 @@
+# CMX (T-ITS 2023) — SOTA RGB-T fusion baseline for comparison
+# Uses same shared I3D backbone + classifier as CMDF-Net; only fusion module differs
+data:
+  dataset_root: "./MIHAB_dataset/datasets_all"
+  num_classes: 6
+  num_frames: 30
+  frame_stride: 2
+  input_size: 224
+  classes: ["Running", "Fighting", "Biking", "Object_Carrying", "Object_Unattended", "Normal"]
+  bbox_expand: 2.0
+  window_step_ratio: 0.5
+  train_window_step_ratio: 0.25
+
+model:
+  backbone: "i3d"
+  kind: "cmx"
+  input_mode: "dual_rgb"
+  pretrained_rgb: "./pretrained/pytorch-i3d/models/rgb_imagenet.pt"
+  feature_dim: 832
+  dropout: 0.3
+
+fusion:
+  channel_reduction: 16
+  spatial_kernel: 7
+
+train:
+  epochs: 100
+  batch_size: 8
+  optimizer: "adam"
+  lr: 2.0e-4
+  momentum: 0.9
+  weight_decay: 1.0e-4
+  lr_scheduler: "cosine"
+  lr_min: 1.0e-6
+  lr_max: 2.0e-4
+  cosine_T0: 20
+  cosine_T_mult: 2
+  step_size_up: 500
+  step_size_down: 2000
+  early_stopping_patience: 40
+  num_workers: 4
+  prefetch_factor: 2
+  mixed_precision: true
+  grad_clip: 1.0
+  use_weighted_sampler: false
+  label_smoothing: 0.0
+  mixup_alpha: 0.0
+
+loss:
+  classification: "focal"
+  focal_alpha: 1.0
+  focal_gamma: 2.0
+  use_class_weights: false
+  embedding_loss: false
+
+skip_training:
+  enabled: false
+
+logging:
+  log_dir: "./logs"
+  save_dir: "./checkpoints/sota/cmx"
+  log_interval: 20

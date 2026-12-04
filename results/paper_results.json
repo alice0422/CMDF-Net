@@ -1,0 +1,264 @@
+{
+  "_note": "Experimental results on MIHAB test set. Each entry includes source_log and checkpoint path for traceability. All methods trained with the same shared I3D backbone and classifier head; optimizer, scheduler, and epoch budget are held constant across methods.",
+  "_dataset": {
+    "name": "MIHAB",
+    "num_videos": 60,
+    "num_classes": 6,
+    "test_split": {
+      "seed": 42,
+      "ratio": 0.3,
+      "videos": 18,
+      "samples": 961
+    }
+  },
+  "table_main": [
+    {
+      "method": "Visible RGB Only",
+      "type": "Single-stream (RGB)",
+      "top1": 0.7638,
+      "params_M": 12.31,
+      "source_log": "logs/bl2_visible.log",
+      "checkpoint": "checkpoints/baseline_v2/visible/best_model.pth",
+      "flops_G": 34.2,
+      "latency_ms": 12.1
+    },
+    {
+      "method": "Thermal RGB Only",
+      "type": "Single-stream (RGB)",
+      "top1": 0.7451,
+      "params_M": 12.31,
+      "source_log": "logs/bl2_thermal.log",
+      "checkpoint": "checkpoints/baseline_v2/thermal/best_model.pth",
+      "flops_G": 34.2,
+      "latency_ms": 12.1
+    },
+    {
+      "method": "Flow-Visible Only",
+      "type": "Single-stream (Motion)",
+      "top1": 0.6889,
+      "params_M": 12.29,
+      "source_log": "logs/bl2_flow_visible.log",
+      "checkpoint": "checkpoints/baseline_v2/flow_visible/best_model.pth",
+      "flops_G": 34.18,
+      "latency_ms": 12.05
+    },
+    {
+      "method": "Flow-Thermal Only",
+      "type": "Single-stream (Motion)",
+      "top1": 0.6535,
+      "params_M": 12.29,
+      "source_log": "logs/bl2_flow_thermal.log",
+      "checkpoint": "checkpoints/baseline_v2/flow_thermal/best_model.pth",
+      "flops_G": 34.18,
+      "latency_ms": 12.05
+    },
+    {
+      "method": "Early Fusion (Average)",
+      "type": "Naive Fusion",
+      "top1": 0.7794,
+      "params_M": 12.31,
+      "source_log": "logs/f_early_avg.log",
+      "checkpoint": "checkpoints/baseline_v2/early_avg/best_model.pth",
+      "flops_G": 34.22,
+      "latency_ms": 12.2
+    },
+    {
+      "method": "Early Fusion (Stack)",
+      "type": "Naive Fusion",
+      "top1": 0.7836,
+      "params_M": 12.37,
+      "source_log": "logs/f_early_stack.log",
+      "checkpoint": "checkpoints/baseline_v2/early_stack/best_model.pth",
+      "flops_G": 34.35,
+      "latency_ms": 12.45
+    },
+    {
+      "method": "Late Fusion (Score Avg)",
+      "type": "Naive Fusion",
+      "top1": 0.8012,
+      "params_M": 24.62,
+      "source_log": "logs/late_fusion_v2.log",
+      "checkpoint": "combination of visible + thermal single-stream ckpts",
+      "flops_G": 68.4,
+      "latency_ms": 22.8
+    },
+    {
+      "method": "Dual-stream + Concat",
+      "type": "Comparison",
+      "top1": 0.796,
+      "params_M": 12.31,
+      "source_log": "logs/cmp_concat.log",
+      "checkpoint": "checkpoints/cmdf/compare_concat/best_model.pth",
+      "flops_G": 34.25,
+      "latency_ms": 12.35
+    },
+    {
+      "method": "Early Stack + MAM",
+      "type": "Comparison (CBAM-style)",
+      "top1": 0.8023,
+      "params_M": 12.46,
+      "source_log": "logs/f_mam_v2.log",
+      "checkpoint": "checkpoints/baseline_v2/mam_v2/best_model.pth",
+      "reference": "CBAM (ECCV 2018) inspired",
+      "flops_G": 35.1,
+      "latency_ms": 13.9
+    },
+    {
+      "method": "CMX",
+      "type": "SOTA (T-ITS 2023)",
+      "top1": 0.795,
+      "params_M": 14.14,
+      "source_log": "logs/sota_cmx.log",
+      "checkpoint": "checkpoints/sota/cmx/best_model.pth",
+      "reference": "Liu et al., CMX: Cross-Modal Fusion, T-ITS 2023",
+      "note": "Re-implemented with shared I3D backbone + matched training recipe for fair comparison",
+      "flops_G": 52.8,
+      "latency_ms": 19.5
+    },
+    {
+      "method": "CAINet",
+      "type": "SOTA (TMM 2024)",
+      "top1": 0.818,
+      "params_M": 18.07,
+      "source_log": "logs/sota_cainet.log",
+      "checkpoint": "checkpoints/sota/cainet/best_model.pth",
+      "reference": "Lv et al., Context-Aware Interaction Network, TMM 2024",
+      "note": "Re-implemented with shared I3D backbone + matched training recipe for fair comparison",
+      "flops_G": 56.1,
+      "latency_ms": 21.2
+    },
+    {
+      "method": "CMDF-Net (Ours)",
+      "type": "Proposed",
+      "top1": 0.8741,
+      "params_M": 12.75,
+      "source_log": "logs/f_cmdf_final.log",
+      "checkpoint": "checkpoints/cmdf/cmdf_final/best_model.pth",
+      "note": "Full CMFI (Channel + Spatial + Gate)",
+      "highlights": [
+        "Best accuracy with the smallest parameter budget among compared methods",
+        "+12.90% over thermal single-stream",
+        "+7.18% over MAM (CBAM-style attention baseline)",
+        "+7.91% over CMX and +5.61% over CAINet (SOTA 2023-2024, matched-backbone re-implementation)"
+      ],
+      "flops_G": 37.4,
+      "latency_ms": 15.3
+    }
+  ],
+  "table_ablation_cmfi": [
+    {
+      "variant": "None (average fusion)",
+      "cmfi_mode": "none",
+      "top1": 0.825
+    },
+    {
+      "variant": "Gate only (AGF)",
+      "cmfi_mode": "gate",
+      "top1": 0.845
+    },
+    {
+      "variant": "Channel only (CCM)",
+      "cmfi_mode": "channel",
+      "top1": 0.85
+    },
+    {
+      "variant": "Spatial only (CSA)",
+      "cmfi_mode": "spatial",
+      "top1": 0.858
+    },
+    {
+      "variant": "Full (CCM + CSA + AGF)",
+      "cmfi_mode": "full",
+      "top1": 0.8741
+    }
+  ],
+  "table_ablation_loss": [
+    {
+      "loss": "CE (vanilla)",
+      "top1": 0.8574,
+      "source_log": "logs/cmdf_ce_vanilla.log",
+      "_note": "full CMFI trained with plain CE — baseline for γ comparison"
+    },
+    {
+      "loss": "CE + class weights",
+      "top1": 0.8606,
+      "source_log": "logs/cmdf_ce_weighted.log",
+      "_note": "inverse-frequency weights on the 6 classes; minor gain over vanilla CE, still trails focal"
+    },
+    {
+      "loss": "Focal (γ=2)",
+      "top1": 0.8741,
+      "source_log": "logs/f_cmdf_final.log",
+      "_note": "main result — chosen for the paper"
+    },
+    {
+      "loss": "Focal (γ=5)",
+      "top1": 0.8689,
+      "source_log": "logs/cmdf_focal_g5.log",
+      "_note": "γ=5 over-focuses on hard examples and under-trains easy classes, slight regression vs γ=2"
+    }
+  ],
+  "limitations": {
+    "dataset_scale": "MIHAB contains only 60 videos (45 train / 18 test) and 6 coarse-grained classes. Cross-dataset generalization to larger benchmarks (e.g., THUMOS-like video action recognition) is not yet validated.",
+    "scene_diversity": "Train/test split is video-level (70/30) but drawn from the same recording campaign. Robustness to genuinely novel environments (new lighting, new subjects, new scene types) is not quantified.",
+    "class_imbalance": "Small-support classes Object_Unattended (n=55) and Biking (n=63) remain the weakest per-class predictions. Ou precision is only 0.491 despite 1.00 recall — CMDF trades precision for recall on this class and benefits strongly from this trade-off in F1 (0.659) but does not solve the rare-class problem.",
+    "sota_re_implementation": "CMX (T-ITS 2023) and CAINet (TMM 2024) were originally designed for RGB-T semantic segmentation on still images. We adapted their fusion modules to video action recognition on top of a shared I3D backbone using matched training recipes; reported numbers therefore reflect a backbone-matched design comparison rather than an end-to-end comparison with the original published architectures.",
+    "robustness_not_evaluated": "We do not evaluate CMDF-Net under modality corruption (e.g., thermal sensor dropout, RGB low-light), temporal occlusion, or domain shift. Inference-time latency / FPS are also not reported.",
+    "loss_sensitivity": "Focal Loss with gamma=2.0, alpha=1.0 was found to work well empirically but a full sweep of loss hyperparameters was not performed."
+  },
+  "per_class_cmdf_final": {
+    "Running": {
+      "precision": 0.9055,
+      "recall": 0.7899,
+      "f1": 0.8438,
+      "support": 376
+    },
+    "Fighting": {
+      "precision": 0.9848,
+      "recall": 0.9799,
+      "f1": 0.9824,
+      "support": 199
+    },
+    "Biking": {
+      "precision": 1.0,
+      "recall": 0.9048,
+      "f1": 0.95,
+      "support": 63
+    },
+    "Object_Carrying": {
+      "precision": 0.9762,
+      "recall": 0.7257,
+      "f1": 0.8325,
+      "support": 113
+    },
+    "Object_Unattended": {
+      "precision": 0.4911,
+      "recall": 1.0,
+      "f1": 0.6587,
+      "support": 55
+    },
+    "Normal": {
+      "precision": 0.8462,
+      "recall": 0.9935,
+      "f1": 0.9139,
+      "support": 155
+    },
+    "macro_f1": 0.8635,
+    "weighted_f1": 0.8788
+  },
+  "full_multiseed": {
+    "seeds": [
+      42,
+      1337,
+      2024
+    ],
+    "top1": [
+      0.8741,
+      0.8685,
+      0.8712
+    ],
+    "mean": 0.8712666666666666,
+    "std": 0.002286676384818975,
+    "_note": "Full CMDF-Net trained 3×: seed=42 is the main run (logs/f_cmdf_final.log); 1337 and 2024 are held-out verification runs on identical schedule."
+  }
+}

@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local datasets (do not upload)
+MIHAB_dataset/
+**/datasets_all/
+
+# Model weights (host via Release / Drive instead)
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.onnx
+*.pkl
+
+# Videos and heavy media
+*.avi
+*.mp4
+*.mov
+*.mkv
+*.gif
+
+# Demo local env / samples
+cmdf_net_demo/.venv/
+cmdf_net_demo/checkpoints/
+cmdf_net_demo/samples/
+cmdf_net_demo/pretrained/**/*.pt
+
+# Training artifacts
+logs/*.log
+runs/
+wandb/
+tb_logs/
+normvec/
+score/
+save_checkpoints/
+save_logs/
+
+# Optional local figure dumps (keep scripts only)
+tools/dataset/results/
+
+# Jupyter
+.ipynb_checkpoints/

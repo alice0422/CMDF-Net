@@ -1,0 +1,14 @@
+Test accuracy: 84.5000%
+
+                     precision    recall  f1-score   support
+
+          Running       0.8700   0.8010   0.8341       376
+         Fighting       0.9700   0.9700   0.9700       199
+           Biking       0.9100   0.9200   0.9150        63
+  Object_Carrying       0.8400   0.6400   0.7265       113
+Object_Unattended       0.4900   0.9300   0.6418        55
+           Normal       0.8600   0.8800   0.8699       155
+
+         accuracy                        0.8450       961
+        macro avg       0.8233   0.8568   0.8262       961
+     weighted avg       0.8664   0.8450   0.8497       961

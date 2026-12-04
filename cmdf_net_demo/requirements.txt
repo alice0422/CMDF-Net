@@ -1,0 +1,7 @@
+torch>=1.13
+torchvision
+opencv-python
+numpy
+matplotlib
+pyyaml
+gradio>=4.0
